@@ -1,0 +1,11 @@
+# Konfigurasi Database (SANGAT RAHASIA)
+config/koneksi.php
+
+# Folder Upload & Cache
+img_profiles/*
+!img_profiles/default.png
+temp_qrcode/*
+
+# File environment dan dependensi (jika nanti pakai Composer)
+.env
+/vendor/

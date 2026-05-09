@@ -1,0 +1,37 @@
+Options -Indexes -MultiViews
+RewriteEngine On
+
+# --- REWRITE BASE DIPERBAIKI ---
+# Disesuaikan dengan URL localhost Anda yang hanya 1 folder
+RewriteBase /sipamrutan/
+# -------------------------
+
+# Hapus ekstensi .php di URL
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s([^.]+)\.php [NC]
+RewriteRule ^ %1 [R=301,L]
+
+# Tambahkan ekstensi .php secara internal jika file ada
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^([^\.]+)$ $1.php [NC,L]
+
+# Blokir akses ke file sistem dan konfigurasi
+<FilesMatch "^(config\.php|composer\.json|composer\.lock|\.htaccess)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Blokir akses ke folder vendor dan config
+RewriteRule ^vendor(/|$) - [F,L]
+RewriteRule ^config(/|$) - [F,L]
+
+# Rute halaman Error 404 & 403
+ErrorDocument 404 /sipamrutan/404.php
+ErrorDocument 403 /sipamrutan/404.php
+
+# Header Keamanan
+<IfModule mod_headers.c>
+    Header set X-XSS-Protection "1; mode=block"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-Content-Type-Options "nosniff"
+</IfModule>
